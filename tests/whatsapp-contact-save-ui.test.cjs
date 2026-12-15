@@ -1,0 +1,51 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('../backend/node_modules/playwright');
+test('contact dialog saves once, detects duplicates, recovers from errors and links a Lead', async t => {
+  const browser = await chromium.launch({headless:true, executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => route.fulfill({contentType:'text/html',body:'<html></html>'}));
+  await page.goto('http://localhost:3001/inbox.html');
+  await page.setContent(fs.readFileSync(path.join(__dirname,'../inbox.html'),'utf8').replace(/<script[\s\S]*?<\/script>/g,''));
+  await page.evaluate(() => {
+    window.__writes = []; window.__rows = []; window.__fail = false;
+    const context = {user:{id:'user'}, membership:{team_id:'team'}, profile:{}};
+    const query = {select(){return this},eq(){return this},order(){return this},range:async()=>({data:window.__rows})};
+    window.IbexSupabase = {enabled:true,resolveWorkspaceContext:async()=>context,requirePermission:async()=>true,getSession:async()=>({access_token:'fixture'}),getTeamMembers:async()=>[],getClient:async()=>({from:()=>query,channel:()=>({on(){return this},subscribe(){return this}}),removeChannel:async()=>{}})};
+    window.Ibex = {storage:{createClient:async data=>{window.__writes.push(data);await new Promise(resolve=>setTimeout(resolve,60));if(window.__fail)throw Error('Falha simulada');return {...data,id:'created'}},createLead:async data=>{window.__writes.push(data);return {...data,id:'lead-created'}}}};
+    window.fetch = async (url, options={}) => {
+      let data = [];
+      if(url.includes('/conversations?')) data={data:[{id:'conversation',contact_name:'Ana',phone_e164:'+5547999991234',whatsapp_team_id:'wa',status:'open'}]};
+      if(url.includes('/messages?')) data={data:[]};
+      if(url.endsWith('/lead')) {window.__linked=JSON.parse(options.body).leadId;data={};}
+      return {ok:true,status:200,json:async()=>data};
+    };
+  });
+  for(const file of ['whatsapp-contacts.js','whatsapp-inbox.js']) await page.addScriptTag({content:fs.readFileSync(path.join(__dirname,'../js',file),'utf8')});
+  await page.evaluate(()=>document.dispatchEvent(new Event('DOMContentLoaded')));
+  await page.locator('#inbox-channel-whatsapp').click();
+  await page.locator('#wa-save-contact').click();
+  assert.equal(await page.locator('#wa-contact-form [name=name]').inputValue(),'Ana');
+  await page.locator('#wa-contact-form [name=company]').fill('Empresa');
+  await page.evaluate(()=>{const form=document.getElementById('wa-contact-form');form.requestSubmit();form.requestSubmit();});
+  await page.waitForFunction(()=>!document.getElementById('wa-contact-dialog').open);
+  assert.equal(await page.evaluate(()=>window.__writes.length),1);
+  assert.equal(await page.evaluate(()=>window.__writes[0].teamId),'team');
+  await page.evaluate(()=>window.__rows=[{id:'existing',team_id:'team',phone:'+5547999991234'}]);
+  await page.locator('#wa-save-contact').click(); await page.locator('#wa-contact-submit').click();
+  await page.locator('#wa-contact-existing').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>window.__writes.length),1);
+  await page.locator('[data-contact-cancel]').first().click();
+  await page.evaluate(()=>{window.__rows=[];window.__fail=true});
+  await page.locator('#wa-save-contact').click(); await page.locator('#wa-contact-submit').click();
+  await page.waitForFunction(()=>document.getElementById('wa-contact-feedback').textContent.includes('Falha simulada'));
+  assert.equal(await page.locator('#wa-contact-submit').isEnabled(),true);
+  await page.evaluate(()=>window.__fail=false);
+  await page.locator('#wa-contact-form [name=destination]').selectOption('lead'); await page.locator('#wa-contact-submit').click();
+  await page.waitForFunction(()=>window.__linked==='lead-created');
+  assert.deepEqual(errors,[]);
+});

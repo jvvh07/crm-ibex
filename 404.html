@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <title>Página não encontrada — IBEX CRM</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/404.css">
+  <link rel="stylesheet" href="css/glass-system.css" />
+</head>
+<body>
+  <main class="not-found">
+    <section class="not-found__copy" aria-labelledby="not-found-title">
+      <div class="not-found__badge">⚠️ ERRO 404 <span>•</span> PÁGINA NÃO ENCONTRADA</div>
+      <h1 id="not-found-title">Ops! Esse Lead sumiu no meio da areia...</h1>
+      <p>A rota <code id="missing-route">/crm/Leads/unknown-page</code> não existe no sistema. Mas não perca viagem: aproveite para treinar suas estratégias de vendas com o nosso jogo de física de areia!</p>
+      <div class="not-found__actions">
+        <a class="error-btn error-btn--primary" href="index.html">← Voltar ao CRM</a>
+        <button class="error-btn error-btn--secondary" id="restart-game" type="button">↻ Reiniciar Partida</button>
+      </div>
+      <div class="not-found__hint"><span></span> Conecte areia da mesma cor entre as duas paredes para marcar pontos.</div>
+    </section>
+
+    <section class="game-window" aria-label="Jogo Sand Blast">
+      <header class="game-window__bar">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="game-window__title">SandBlastArena.exe</div>
+        <div class="game-window__score"><span id="score-label">Pontos: 0</span><small id="high-score-label">Recorde: 0</small></div>
+      </header>
+      <div class="game-window__body">
+        <canvas id="sandblast-canvas" width="520" height="650" aria-label="Tabuleiro interativo Sand Blast"></canvas>
+        <div class="game-loading" id="game-loading" aria-live="polite"><span></span>Carregando arena...</div>
+      </div>
+      <footer class="game-window__footer"><span>8 × 8 ARENA</span><span>FÍSICA: ATIVA</span><span>60 FPS</span></footer>
+    </section>
+  </main>
+  <script src="js/sandblast.js"></script>
+</body>
+</html>

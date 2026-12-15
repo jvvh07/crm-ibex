@@ -1,0 +1,103 @@
+/* IBEX CRM — Modal compartilhado
+   Camada fixa, scroll interno seguro e hierarquia visual preservada. */
+
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.form-hint {
+  display: block;
+  margin-top: var(--space-1, 4px);
+  color: var(--color-text-tertiary, var(--text-secondary));
+  font-size: var(--text-xs, 12px);
+  line-height: 1.4;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  isolation: isolate;
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--modal-backdrop-bg);
+  backdrop-filter: blur(var(--modal-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--modal-backdrop-blur));
+}
+
+/* `.modal-content` é suportado para novos modais; `.modal` é o card atual. */
+.modal,
+.modal-content {
+  position: relative;
+  z-index: 51;
+  width: min(100%, var(--modal-max-width));
+  max-height: 90vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--modal-bg);
+  border: var(--border-sm) solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--modal-shadow);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+}
+
+.modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  background: var(--modal-bg);
+  border-bottom: var(--border-sm) solid var(--color-border-subtle);
+}
+
+.modal-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.modal-close-btn {
+  position: static;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-tertiary);
+  background: transparent;
+  cursor: pointer;
+}
+.modal-close-btn:hover { background: var(--color-interactive-hover); color: var(--color-text-primary); }
+.modal-close-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.modal-form { padding: var(--modal-padding); display: flex; flex-direction: column; gap: var(--space-5); }
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-4); border-top: var(--border-sm) solid var(--color-border-subtle); }
+
+@media (max-width: 768px) {
+  .modal-overlay { align-items: flex-end; padding: var(--space-3) var(--space-3) 0; }
+  .modal, .modal-content { width: 100%; max-height: 92vh; border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; }
+  .modal-header { min-height: 60px; padding: var(--space-4) var(--space-5); }
+  .modal-form { padding: var(--space-4); gap: var(--space-4); }
+}

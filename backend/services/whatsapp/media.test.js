@@ -1,0 +1,4 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');const { validateUpload, providerContent }=require('./media');
+test('validates supported MIME and type-specific byte limits',()=>{assert.equal(validateUpload({type:'image',mimeType:'image/png',size:1024,fileName:'foto.png'}).extension,'png');assert.throws(()=>validateUpload({type:'image',mimeType:'application/pdf',size:100,fileName:'x.pdf'}),/MIME/);assert.throws(()=>validateUpload({type:'image',mimeType:'image/png',size:16*1024*1024,fileName:'x.png'}),/limit/i);});
+test('maps stored bytes to Baileys content without exposing storage metadata',()=>{const value=providerContent({messageType:'image',body:'Legenda',mimeType:'image/png',fileName:'foto.png'},Buffer.from('x'));assert.deepEqual(value,{image:Buffer.from('x'),caption:'Legenda',mimetype:'image/png'});});

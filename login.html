@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="robots" content="noindex" />
+  <title>Entrar — IBEX CRM</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366f1'/><path d='M8 22 L14 10 L20 18 L24 13' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <script src="js/theme-engine.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/theme-global.css" />
+  <link rel="stylesheet" href="css/loading.css" />
+
+  <style>
+    /**
+     * MELHORIA (pós-auditoria): estilos exclusivos da tela de login.
+     * Reaproveita os tokens de design (--color-*, --space-*, --radius-*) e
+     * as classes já existentes (.btn, .form-input) em vez de duplicar
+     * estilos — só o necessário para o layout centralizado do cartão de
+     * login vive aqui.
+     */
+    html, body { height: 100%; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-base);
+      font-family: var(--font-sans);
+    }
+    .login-wrap {
+      width: 100%;
+      max-width: 380px;
+      padding: var(--space-6);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      justify-content: center;
+      margin-bottom: var(--space-8);
+    }
+    .login-brand-mark {
+      width: 40px; height: 40px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--indigo-500), var(--indigo-600));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-brand-name {
+      font-size: 1.25rem; font-weight: 700; color: var(--color-text-primary);
+      letter-spacing: -0.01em;
+    }
+    .login-card {
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+    }
+    .login-title { font-size: 1.05rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 var(--space-1); }
+    .login-sub   { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0 0 var(--space-6); }
+    .login-field { margin-bottom: var(--space-4); }
+    .login-field label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      color: var(--color-text-secondary); margin-bottom: var(--space-1-5);
+    }
+    .login-error {
+      display: none;
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid var(--color-border-danger);
+      color: #fca5b5;
+      font-size: 0.82rem;
+      padding: var(--space-2-5) var(--space-3);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-4);
+    }
+    .login-error.visible { display: block; }
+    .login-submit { width: 100%; justify-content: center; margin-top: var(--space-2); }
+    .login-demo {
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-border-subtle);
+      font-size: 0.78rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    .login-demo code {
+      background: var(--color-bg-base);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-primary);
+    }
+    .login-demo button {
+      background: none; border: none; padding: 0;
+      color: var(--indigo-400); cursor: pointer; font-size: 0.78rem;
+      text-decoration: underline;
+    }
+  </style>
+  <link rel="stylesheet" href="css/glass-system.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-brand-mark">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8 22 L14 10 L20 18 L24 13" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="login-brand-name">IBEX CRM</span>
+    </div>
+
+    <div class="login-card">
+      <h1 class="login-title">Entrar na sua conta</h1>
+      <p class="login-sub">Acesse o painel de vendas com seu e-mail e senha.</p>
+
+      <div class="login-error" id="login-error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="login-field">
+          <label for="login-email">E-mail</label>
+          <input type="email" class="form-input" id="login-email" name="email" placeholder="voce@empresa.com" autocomplete="username" required />
+        </div>
+        <div class="login-field">
+          <label for="login-password">Senha</label>
+          <input type="password" class="form-input" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary login-submit" id="login-submit">
+          Entrar
+        </button>
+      </form>
+
+      <div class="login-demo">
+        <span id="login-demo-credentials">Ambiente de demonstração — use <code>demo@example.invalid</code> ou <code>juliana@example.invalid</code>, senha <code>demo123</code>.<br /><button type="button" id="login-fill-demo">Preencher automaticamente</button><span aria-hidden="true"> · </span></span>
+        <button type="button" id="login-reset-password">Esqueci minha senha</button>
+        <span aria-hidden="true"> · </span><button type="button" id="login-sign-up">Criar conta</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/loading.js"></script>
+  <script src="js/workspace-context.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

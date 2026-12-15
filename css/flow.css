@@ -1,0 +1,347 @@
+/**
+ * IBEX CRM — Flow Builder Styles
+ * Estilo premium inspirado em n8n e Notion.
+ */
+
+:root {
+  --node-bg: var(--color-bg-elevated);
+  --node-border: var(--color-border-default);
+  --node-width: 220px;
+  --grid-size: 20px;
+  --grid-color: var(--color-border-subtle);
+}
+
+/* ── Canvas ──────────────────────────────────────────────────────────── */
+
+.automations-builder {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-base);
+}
+
+.builder-canvas {
+  flex: 1;
+  position: relative;
+  background-color: var(--color-bg-base);
+  background-image:
+    radial-gradient(var(--color-border-default) 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+  overflow: auto;
+  min-height: 600px;
+  touch-action: none;
+  scrollbar-width: none;
+}
+
+.builder-canvas::-webkit-scrollbar { width: 0; height: 0; }
+
+.builder-canvas:active {
+  cursor: grabbing;
+}
+
+.nodes-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10000px; /* Grande o suficiente para scroll */
+  height: 10000px;
+  pointer-events: none;
+}
+
+.flow-node {
+  pointer-events: all;
+}
+
+/* ── SVG Connections ─────────────────────────────────────────────────── */
+
+.flow-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10000px;
+  height: 10000px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flow-line {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  transition: stroke 0.2s;
+}
+
+.flow-line:hover {
+  stroke: var(--primary);
+}
+
+.flow-line--yes { stroke: var(--automation-branch-yes); }
+.flow-line--no { stroke: var(--automation-branch-no); stroke-dasharray: 5 4; }
+
+/* ── Nodes (Notion Style) ─────────────────────────────────────────────── */
+
+.flow-node {
+  position: absolute;
+  width: var(--node-width);
+  background: var(--node-bg);
+  border: 1px solid var(--node-border);
+  border-radius: 10px;
+  user-select: none;
+  z-index: 10;
+  box-shadow: var(--shadow-lg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-node:hover {
+  border-color: var(--color-border-strong);
+}
+
+.flow-node.selected {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-xl), 0 0 0 1px var(--primary);
+}
+
+.flow-node.is-dragging {
+  cursor: grabbing;
+  z-index: 30;
+  box-shadow: var(--shadow-xl), 0 0 0 2px rgba(var(--color-accent-rgb), .35);
+}
+
+.flow-node.is-connecting .node-port-out {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px rgba(var(--color-accent-rgb), .14);
+}
+
+.node-header {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.node-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--node-icon-color);
+  background: color-mix(in srgb, var(--node-icon-color) 14%, transparent);
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.node-body {
+  padding: 12px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.node-port {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--color-bg-overlay);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  z-index: 20;
+}
+
+.node-port::after {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  content: '';
+}
+
+.node-port:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.node-port-in { left: -4px; top: 50%; transform: translateY(-50%); }
+.node-port-out { right: -4px; top: 50%; transform: translateY(-50%); }
+.node-port-out { cursor: crosshair; pointer-events: all; }
+.node-port-out-yes { right: -4px; top: calc(50% - 14px); transform: translateY(-50%); border-color: var(--automation-branch-yes); }
+.node-port-out-no { right: -4px; top: calc(50% + 14px); transform: translateY(-50%); border-color: var(--automation-branch-no); }
+.flow-line--preview { stroke: var(--color-accent-primary); stroke-dasharray: 5 4; opacity: .8; }
+
+/* Four directional handles and selectable connections */
+.flow-svg-layer { pointer-events: none; }
+.flow-line-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.flow-line--selected { stroke: var(--color-primary); stroke-width: 3.5; filter: drop-shadow(0 0 3px var(--color-primary)); }
+.node-port {
+    width: 20px;
+    height: 20px;
+  opacity: .45;
+  transition: opacity .15s, background .15s, box-shadow .15s, transform .15s;
+  cursor: crosshair;
+  pointer-events: auto;
+  touch-action: none;
+}
+.node-port::after { inset: -11px; }
+.flow-node:hover .node-port,
+body.is-connecting-flow .node-port { opacity: 1; }
+.node-port-top { top: -10px; right: auto; bottom: auto; left: 50%; transform: translateX(-50%); }
+.node-port-right { right: -10px; top: 50%; transform: translateY(-50%); }
+.node-port-bottom { top: auto; right: auto; bottom: -10px; left: 50%; transform: translateX(-50%); }
+.node-port-left { left: -10px; top: 50%; transform: translateY(-50%); }
+.node-port.is-drop-target {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 7px rgba(var(--color-accent-rgb), .2);
+}
+.node-port.is-incompatible {
+  border-color: var(--automation-branch-no);
+  background: var(--automation-branch-no);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--automation-branch-no) 20%, transparent);
+}
+body.is-connecting-flow .flow-node { border-color: var(--color-border-strong); }
+body.is-connecting-flow .flow-node.is-connecting { border-color: var(--color-primary); }
+.flow-line--preview { pointer-events: none; }
+
+body.is-connecting-flow,
+body.is-connecting-flow * { cursor: crosshair !important; }
+
+.node-branch-labels {
+  position: absolute;
+  right: -40px;
+  top: calc(50% - 20px);
+  display: grid;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.node-branch-yes { color: var(--automation-branch-yes); }
+.node-branch-no { color: var(--automation-branch-no); }
+
+
+/* ── Toolbox ────────────────────────────────────────────────────────── */
+
+.flow-toolbox {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--node-border);
+  border-radius: 99px;
+  padding: 6px;
+  display: flex;
+  gap: 4px;
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  box-shadow: var(--shadow-xl);
+}
+.flow-toolbox [hidden] { display: none; }
+
+.toolbox-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbox-btn:hover {
+  background: var(--color-interactive-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.toolbox-btn.primary {
+  background: var(--primary);
+  color: var(--btn-primary-text);
+}
+
+/* ── Minimap ────────────────────────────────────────────────────────── */
+
+.flow-minimap {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 150px;
+  height: 100px;
+  background: var(--color-bg-glass);
+  border: 1px solid var(--node-border);
+  border-radius: 8px;
+  z-index: 100;
+}
+
+/* ── Action Picker Overlay (Notion Style) ───────────────────────────── */
+
+.action-menu {
+  position: absolute;
+  width: 280px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--node-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xl);
+  padding: 8px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-menu-item:hover {
+  background: var(--color-interactive-hover);
+}
+
+.ami-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ami-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ami-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ami-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}

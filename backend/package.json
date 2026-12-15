@@ -1,0 +1,35 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:scraper": "node --env-file=../.env scraper-server.js",
+    "start:whatsapp": "node --env-file=../.env whatsapp-worker.js",
+    "start:env": "node --env-file=../.env server.js",
+    "init:env": "node --env-file=../.env init_db.js",
+    "check": "node --check server.js && node --check schema.js && node --check whatsapp-worker.js && node --check services/supabase-rls-smoke.js",
+    "test:whatsapp": "node --test --test-concurrency=1 services/whatsapp/*.test.js",
+    "test:access-audit": "node --test services/access-audit.test.js ../tests/access-audit-ui.test.cjs",
+    "test": "npm run check && node --test --test-concurrency=1 services/integrations.test.js services/followup-security.test.js services/scraper/scraper.test.js services/scraper/auth.test.js services/scraper/api.test.js services/scraper/worker.test.js ../tests/login-errors.test.cjs ../tests/prospector-ui.test.cjs ../tests/cnpj-provider-ui.test.cjs ../tests/whatsapp-admin-ui.test.cjs ../tests/whatsapp-inbox-ui.test.cjs",
+    "test:rls": "node --env-file=../.env services/supabase-rls-smoke.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "@whiskeysockets/baileys": "6.7.24",
+    "bcryptjs": "^3.0.3",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "playwright": "^1.55.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "qrcode": "1.5.4",
+    "sqlite3": "^6.0.1"
+  }
+}

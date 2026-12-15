@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="robots" content="noindex" />
+  <title>Consulta CNPJ — IBEX CRM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <script src="js/theme-engine.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/cnpj.css" />
+  <link rel="stylesheet" href="css/glass-system.css" />
+  <link rel="stylesheet" href="css/theme-global.css" />
+</head>
+<body class="ibex-body" id="ibex-root">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="index.html" aria-label="IBEX CRM — Início">
+          <div class="sidebar-logo-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 24L12 10L19 20L24 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="sidebar-logo-text">IBEX<span class="sidebar-logo-suffix">CRM</span></span>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Recolher sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      </div>
+      <nav class="sidebar-nav" role="menubar">
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Principal</span>
+          <a class="sidebar-nav-item" href="index.html" role="menuitem"><span class="nav-icon">▦</span><span class="nav-label">Dashboard</span></a>
+          <a class="sidebar-nav-item" href="pipeline.html" role="menuitem"><span class="nav-icon">⌁</span><span class="nav-label">Pipeline</span></a>
+          <a class="sidebar-nav-item" href="leads.html" role="menuitem"><span class="nav-icon">♙</span><span class="nav-label">Leads</span></a>
+          <a class="sidebar-nav-item" href="analytics.html" role="menuitem"><span class="nav-icon">⌇</span><span class="nav-label">Analytics</span></a>
+        </div>
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Operações</span>
+          <a class="sidebar-nav-item" href="tasks.html" role="menuitem"><span class="nav-icon">✓</span><span class="nav-label">Tarefas</span></a>
+          <a class="sidebar-nav-item" href="team.html" role="menuitem"><span class="nav-icon">♧</span><span class="nav-label">Equipe</span></a>
+          <a class="sidebar-nav-item" href="roles.html" role="menuitem"><span class="nav-icon">♢</span><span class="nav-label">Papéis</span></a>
+          <a class="sidebar-nav-item" href="integrations.html" role="menuitem" id="nav-integrations"><span class="nav-icon">⌘</span><span class="nav-label">Integrações</span></a>
+          <a class="sidebar-nav-item active" href="cnpj.html" role="menuitem" id="nav-cnpj" aria-current="page"><span class="nav-icon">⌕</span><span class="nav-label">Consulta CNPJ</span></a>
+          <a class="sidebar-nav-item" href="inbox.html" role="menuitem"><span class="nav-icon">✉</span><span class="nav-label">Caixa de Entrada</span></a>
+          <a class="sidebar-nav-item" href="proposals.html" role="menuitem"><span class="nav-icon">▤</span><span class="nav-label">Propostas</span></a>
+          <a class="sidebar-nav-item" href="automations.html" role="menuitem"><span class="nav-icon">ϟ</span><span class="nav-label">Automações</span></a>
+        </div>
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Sistema</span>
+          <a class="sidebar-nav-item" href="settings.html" role="menuitem"><span class="nav-icon">⚙</span><span class="nav-label">Configurações</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-user" id="sidebar-user-btn" aria-label="Menu do usuário">
+          <div class="sidebar-user-avatar" id="sidebar-avatar">IB</div>
+          <div class="sidebar-user-info"><span class="sidebar-user-name" id="sidebar-user-name">IBEX CRM</span><span class="sidebar-user-role" id="sidebar-user-role">Consultor</span></div>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap" id="main-wrap">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="topbar-menu-btn" id="topbar-menu-btn" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+          <div class="topbar-breadcrumb"><span class="breadcrumb-item breadcrumb-root">IBEX</span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item breadcrumb-current">Consulta CNPJ</span></div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-icon-btn" id="notifications-btn" aria-label="Notificações"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+          <button class="topbar-avatar-btn" aria-label="Perfil"><div class="topbar-avatar" id="topbar-avatar">IB</div></button>
+        </div>
+      </header>
+
+      <main class="page cnpj-page" role="main">
+        <div class="page-header cnpj-heading">
+          <div><h1 class="page-title">Consulta de CNPJ</h1><p class="page-subtitle">Consulte dados cadastrais e use as informações para completar um lead.</p></div>
+          <span class="cnpj-secure-badge"><span aria-hidden="true">●</span> Consulta segura no servidor</span>
+        </div>
+
+        <section class="card cnpj-search-card" aria-labelledby="cnpj-search-title">
+          <div class="cnpj-search-copy"><h2 id="cnpj-search-title">Localizar empresa</h2><p>Digite os 14 números do CNPJ. A chave da integração nunca é enviada ao navegador.</p></div>
+          <form class="cnpj-search-form" id="cnpj-search-form" novalidate>
+            <div class="cnpj-input-wrap">
+              <label for="cnpj-input">CNPJ</label>
+              <input class="form-input" id="cnpj-input" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required aria-describedby="cnpj-help" />
+              <span id="cnpj-help">Exemplo: 37.335.118/0001-80</span>
+            </div>
+            <div class="cnpj-input-wrap">
+              <label for="cnpj-provider">Módulo de consulta</label>
+              <select class="form-select" id="cnpj-provider" name="provider"><option value="cnpja">CNPJá</option><option value="puxaapenas">Consulta CNPJ v2</option></select>
+              <span>Escolha a fonte disponível para sua equipe.</span>
+            </div>
+            <button class="btn btn-primary cnpj-submit" id="cnpj-submit" type="submit"><span aria-hidden="true">⌕</span> Consultar empresa</button>
+          </form>
+          <p class="cnpj-form-status" id="cnpj-form-status" aria-live="polite"></p>
+        </section>
+
+        <section class="card cnpj-result" id="cnpj-result" aria-labelledby="cnpj-result-title" hidden>
+          <div class="cnpj-result-header">
+            <div><span class="cnpj-result-label">Empresa encontrada</span><h2 id="cnpj-result-title">—</h2><p id="cnpj-result-legal-name">—</p></div>
+            <span class="cnpj-status-pill" id="cnpj-result-status">—</span>
+          </div>
+          <dl class="cnpj-data-grid">
+            <div><dt>CNPJ</dt><dd id="cnpj-result-document">—</dd></div>
+            <div><dt>Telefone</dt><dd id="cnpj-result-phone">—</dd></div>
+            <div><dt>E-mail</dt><dd id="cnpj-result-email">—</dd></div>
+            <div><dt>Data de abertura</dt><dd id="cnpj-result-founded">—</dd></div>
+            <div><dt>Tipo da unidade</dt><dd id="cnpj-result-unit-type">—</dd></div>
+            <div><dt>Porte</dt><dd id="cnpj-result-size">—</dd></div>
+            <div><dt>Natureza jurídica</dt><dd id="cnpj-result-nature">—</dd></div>
+            <div><dt>Capital social</dt><dd id="cnpj-result-equity">—</dd></div>
+            <div><dt>Data da situação</dt><dd id="cnpj-result-status-date">—</dd></div>
+            <div><dt>Motivo da situação</dt><dd id="cnpj-result-status-reason">—</dd></div>
+            <div><dt>Simples Nacional</dt><dd id="cnpj-result-simples">—</dd></div>
+            <div><dt>MEI / SIMEI</dt><dd id="cnpj-result-simei">—</dd></div>
+            <div class="cnpj-data-wide"><dt>Endereço</dt><dd id="cnpj-result-address">—</dd></div>
+          </dl>
+          <div class="cnpj-detail-sections">
+            <section class="cnpj-detail-section" aria-labelledby="cnpj-activities-title">
+              <div class="cnpj-detail-heading"><h3 id="cnpj-activities-title">Atividades econômicas</h3><span id="cnpj-activities-count">0 CNAEs</span></div>
+              <div class="cnpj-detail-list" id="cnpj-activities-list"></div>
+            </section>
+            <section class="cnpj-detail-section" aria-labelledby="cnpj-members-title">
+              <div class="cnpj-detail-heading"><h3 id="cnpj-members-title">Quadro societário e administradores</h3><span id="cnpj-members-count">0 integrantes</span></div>
+              <div class="cnpj-detail-list" id="cnpj-members-list"></div>
+            </section>
+          </div>
+          <div class="cnpj-result-actions"><a class="btn btn-primary" id="cnpj-create-lead" href="leads.html?new=1">Criar lead com esta empresa</a><button class="btn btn-secondary" id="cnpj-new-search" type="button">Nova consulta</button></div>
+        </section>
+
+        <section class="cnpj-empty" id="cnpj-empty"><div class="cnpj-empty-icon" aria-hidden="true">⌕</div><h2>Pronto para consultar</h2><p>Os dados encontrados aparecerão aqui sem alterar nenhum lead automaticamente.</p></section>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <script src="js/workspace-context.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/theme-engine-patch.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/custom-selects.js?v=20261118"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cnpj.js"></script>
+</body>
+</html>

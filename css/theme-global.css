@@ -1,0 +1,385 @@
+/* IBEX CRM — compatibilidade global de temas.
+   Esta camada é carregada por último. O tema escuro não recebe overrides. */
+
+:root {
+  --bg-primary: var(--color-bg-base);
+  --bg-secondary: var(--color-bg-subtle);
+  --bg-card: var(--color-bg-surface);
+  --bg-elevated: var(--color-bg-elevated);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-tertiary);
+  --border-color: var(--color-border-default);
+  --border-subtle: var(--color-border-subtle);
+  --input-surface: var(--input-bg);
+  --dropdown-surface: var(--dropdown-bg);
+}
+
+/* Light é a paleta clara principal. Minimal e Corporate já fornecem suas
+   próprias cores em themes.css e compartilham apenas os overrides estruturais. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-base: #f8fafc;
+  --color-bg-subtle: #f1f5f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-overlay: #f8fafc;
+  --color-bg-muted: #f1f5f9;
+  --color-bg-glass: rgba(255,255,255,.94);
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-tertiary: #475569;
+  --color-text-disabled: #64748b;
+  --color-border-subtle: #6b3a8f;
+  --color-border-default: #4c1d6f;
+  --color-border-strong: #35134f;
+  --modal-bg: #ffffff;
+  --dropdown-bg: #ffffff;
+  --input-bg: #f8fafc;
+  --input-bg-hover: #ffffff;
+  --input-bg-focus: #ffffff;
+  --input-border: #4c1d6f;
+  --input-border-hover: #35134f;
+  --table-row-hover-bg: #f8fafc;
+  --table-header-bg: #f1f5f9;
+  --table-border-color: #4c1d6f;
+  --kanban-column-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --card-border: #4c1d6f;
+  --surface-bg: #ffffff;
+  --surface-border: #4c1d6f;
+  --progress-track-bg: #f8f3fc;
+  --skeleton-bg: #eee4f5;
+  --skeleton-highlight: #f8fafc;
+  --chart-grid: rgba(76,29,111,.18);
+  --chart-axis: #64748b;
+  --shadow-xs: 0 1px 2px rgba(15,23,42,.05);
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.08);
+  --shadow-md: 0 6px 16px rgba(15,23,42,.10);
+  --shadow-lg: 0 12px 28px rgba(15,23,42,.12);
+  --shadow-xl: 0 20px 40px rgba(15,23,42,.14);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) {
+  color-scheme: light;
+  --bg-primary: var(--color-bg-base);
+  --bg-secondary: var(--color-bg-subtle);
+  --bg-card: var(--color-bg-surface);
+  --bg-elevated: var(--color-bg-elevated);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-tertiary);
+  --border-color: var(--color-border-default);
+  --border-subtle: var(--color-border-subtle);
+  --input-surface: var(--input-bg);
+  --dropdown-surface: var(--dropdown-bg);
+}
+
+/* Canvas e chrome da aplicação. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  body,.ibex-body,.app-shell,.main-wrap,.main-content,.page,.page-content,
+  .settings-page,.settings-content,.leads-page,.pipeline-page,.analytics-page,
+  .tasks-page,.team-page,.roles-page,.integrations-page,.proposals-page,
+  .automations-builder,.builder-canvas,.cnpj-page
+) {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-base);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(.sidebar,.topbar) {
+  color: var(--color-text-primary);
+  background: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-border);
+  box-shadow: none;
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) .sidebar::after {
+  background: linear-gradient(180deg, rgba(var(--color-accent-rgb),.035), transparent);
+}
+
+/* Tipografia: classes semânticas continuam podendo definir status/accent. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  h1,h2,h3,h4,h5,h6,.page-title,.card-title,.modal-title,.chart-card-title,
+  .kpi-card-value,.focus-card-title,.lead-name,.lead-card-name,.task-title,
+  .kanban-card-name,.prop-card-title,.team-member-name,.role-card-name,
+  .settings-section-title,.settings-card-title,.notif-panel-title,.dropdown-title
+) { color: var(--color-text-primary); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .page-subtitle,.chart-card-sub,.kpi-card-label,.focus-card-sub,.lead-card-role,
+  .task-meta,.kanban-card-company,.prop-card-sub,.team-member-role,.role-card-desc,
+  .settings-section-sub,.info-row-sub,.text-muted,.feed-item-meta,.activity-item-meta,
+  .notif-item-time,.search-result-sub,.empty-state-description
+) { color: var(--color-text-tertiary); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  label,.form-label,input,select,textarea,button,.sidebar-nav-item,.settings-nav-item,
+  .dropdown-item,.notif-item,.table,.data-table,.leads-table,.roles-matrix-table
+) { color: var(--color-text-primary); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .btn-primary,.btn-danger:hover,.sidebar-logo-icon,.sidebar-user-avatar,.topbar-avatar,
+  .topbar-badge,.nav-badge,.page-btn.active,.period-btn.active,.task-check-btn.checked
+) { color: var(--btn-primary-text); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) svg:not([data-keep-color]) {
+  color: currentColor;
+}
+
+/* Navegação e controles compactos. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .sidebar-nav-item:hover,.settings-nav-item:hover,.dropdown-item:hover,.notif-item:hover,
+  .topbar-icon-btn:hover,.topbar-avatar-btn:hover,.topbar-search-btn:hover,
+  .period-selector,.chart-period-btns,.view-toggle,.nav-shortcut,.topbar-kbd
+) { background: var(--color-interactive-hover); border-color: var(--color-border-default); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .sidebar-nav-item.active,.settings-nav-item.active,.integ-cat-tab.active
+) { background: var(--color-interactive-selected); color: var(--color-accent-primary); }
+
+/* Cards e superfícies. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .card,.settings-card,.kpi-card,.chart-card,.focus-card,.lead-card,.task-card,
+  .kanban-card,.proposal-card,.prop-card,.analytics-card,.integ-card,.integration-card,
+  .automation-card,.role-card,.team-card,.team-member-card,.team-dept-card,
+  .calendar-list-item,.quota-bar-wrap,.leads-table-wrap,.team-members-list,
+  .roles-matrix-wrap,.cnpj-search-card,.cnpj-result
+) {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .card,.kpi-card,.chart-card,.quota-bar-wrap
+)::before { background: var(--color-border-subtle); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .kpi-card:hover,.chart-card:hover,.lead-card:hover,.task-card:hover,.kanban-card:hover,
+  .prop-card:hover,.integ-card:hover,.role-card:hover,.team-member-card:hover
+) {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .kanban-column,.pipeline-column,.filter-bar,.leads-filter-bar,.settings-nav,
+  .builder-header,.node-config-header,.node-config-footer,.cnpj-data-grid > div,
+  .cnpj-detail-heading,.cnpj-result-actions
+) { background: var(--color-bg-subtle); border-color: var(--color-border-default); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .kanban-column-header,.card-header,.search-input-wrap,.search-footer,.modal-header,
+  .modal-footer,.team-member-row,.integ-log-item,.settings-toggle-row
+) { border-color: var(--color-border-subtle); }
+
+/* Formulários. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea,.form-input,
+  .form-select,.form-textarea,.leads-search-input,.integrations-page-search
+) {
+  color: var(--color-text-primary);
+  background: var(--input-bg);
+  border-color: var(--input-border);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea,.form-input,
+  .form-select,.form-textarea
+)::placeholder { color: var(--color-text-disabled); opacity: 1; }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea,.form-input,
+  .form-select,.form-textarea
+):focus {
+  color: var(--color-text-primary);
+  background: var(--input-bg-focus);
+  border-color: var(--color-border-focus);
+  box-shadow: var(--input-shadow-focus);
+}
+
+/* Tabelas. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  table,.table,.data-table,.leads-table,.roles-matrix-table
+) { color: var(--color-text-primary); background: var(--color-bg-surface); border-color: var(--color-border-default); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  thead,.table thead,.data-table thead,.leads-table thead,.roles-matrix-table thead,
+  th,.roles-matrix-table th,.roles-matrix-cat-row td,.roles-matrix-perm-name
+) { color: var(--color-text-secondary); background: var(--table-header-bg); border-color: var(--table-border-color); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  td,.table td,.data-table td,.leads-table td,.roles-matrix-table td
+) { color: var(--color-text-primary); border-color: var(--table-border-color); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  tbody tr:hover,.table tbody tr:hover,.data-table tbody tr:hover,.leads-table tbody tr:hover,
+  .roles-matrix-table tbody tr:hover,.team-member-row:hover,.settings-toggle-row:hover,
+  .integration-item:hover,.feed-item:hover,.activity-item:hover,.task-item:hover
+) { background: var(--table-row-hover-bg); }
+
+/* Modais, drawers, menus e feedback flutuante. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .modal,.modal-content,.dropdown-menu,.dropdown,.popover,.notif-panel,.search-panel,
+  .ibex-chat-panel,.lead-drawer-panel,.drawer-panel,.team-drawer,.node-config-panel,
+  .action-menu,.context-menu,.toast
+) {
+  color: var(--color-text-primary);
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-default);
+  box-shadow: var(--shadow-lg);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) .modal-backdrop {
+  background: rgba(15,23,42,.36);
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .search-result-item:hover,.search-result-item[aria-selected="true"],.context-menu-item:hover,
+  .action-menu-item:hover,.notif-item.unread,.notif-item--unread
+) { background: var(--color-interactive-hover); }
+
+/* Trilhas e pequenos fundos antes fixados em branco translúcido. */
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .quota-track,.funnel-bar-track,.leaderboard-bar-wrap,.role-card-level-track,
+  .progress-track,.kanban-card-progress-track
+) { background: var(--progress-track-bg); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(
+  .feed-empty-icon,.team-empty-icon,.integ-empty-icon,.search-result-icon,
+  .notif-item-icon,.integration-icon,.integ-log-status-icon
+) { background: var(--color-bg-subtle); border-color: var(--color-border-subtle); }
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) :is(.grain-overlay,.ambient-glow) {
+  opacity: .012;
+}
+
+html:is([data-theme="light"],[data-theme="minimal"],[data-theme="corporate"]) ::selection {
+  color: var(--color-text-primary);
+  background: var(--color-interactive-selected);
+}
+
+/* Dashboard — acabamento exclusivo do tema Claro.
+   O tema dark mantém integralmente as superfícies premium originais. */
+html[data-theme="light"] #page-dashboard {
+  --dashboard-light-surface: #ffffff;
+  --dashboard-light-line: var(--color-border-default);
+  --dashboard-light-line-strong: var(--color-border-strong);
+  --dashboard-light-purple-soft: #f8f3fc;
+  background: var(--dashboard-light-surface);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .quota-bar-wrap,
+  .kpi-card,
+  .insight-card,
+  .focus-card,
+  .focus-card-placeholder,
+  .card,
+  .chart-card
+) {
+  color: var(--color-text-primary);
+  background: var(--dashboard-light-surface);
+  border-color: var(--dashboard-light-line);
+  box-shadow: 0 6px 18px rgba(76, 29, 111, .08);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .quota-bar-wrap,
+  .kpi-card,
+  .insight-card,
+  .focus-card,
+  .card,
+  .chart-card
+):hover {
+  background: var(--dashboard-light-surface);
+  border-color: var(--dashboard-light-line-strong);
+  box-shadow: 0 10px 26px rgba(76, 29, 111, .13);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .kpi-card,
+  .insight-card,
+  .focus-card,
+  .card
+)::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dashboard-light-line),
+    transparent
+  );
+}
+
+html[data-theme="light"] #page-dashboard .focus-card::after {
+  background: linear-gradient(135deg, rgba(76, 29, 111, .035), transparent 65%);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .period-selector,
+  .chart-period-btns
+) {
+  background: var(--dashboard-light-surface);
+  border: 1px solid var(--dashboard-light-line);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .quota-track,
+  .funnel-bar-track,
+  .leaderboard-bar-wrap,
+  .pipeline-mini-bar-wrap
+) {
+  background: var(--dashboard-light-purple-soft);
+  border: 1px solid color-mix(in srgb, var(--dashboard-light-line) 35%, transparent);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .card-header,
+  .activity-item,
+  .task-item,
+  .feed-item
+) {
+  border-color: var(--dashboard-light-line);
+}
+
+html[data-theme="light"] #page-dashboard :is(
+  .insight-card-label,
+  .insight-card-sub,
+  .kpi-card-title,
+  .kpi-card-sub,
+  .focus-label
+) {
+  color: var(--color-text-secondary);
+}
+
+/* Blush escuro suave dos KPIs. Substitui o antigo bloco criado pelo conflito
+   entre o tooltip e o brilho decorativo, sem mudar a geometria do card. */
+html[data-theme="light"] #page-dashboard .kpi-card::after {
+  content: "";
+  position: absolute;
+  top: -58px;
+  right: auto;
+  bottom: auto;
+  left: 30%;
+  width: 180px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(53, 19, 79, .13) 0%,
+    rgba(76, 29, 111, .055) 43%,
+    transparent 72%
+  );
+  filter: blur(14px);
+  opacity: .72;
+  transform: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="light"] #page-dashboard .kpi-card > * {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="IBEX CRM — Pipeline Kanban. Gerencie o seu funil de vendas com arrastar e soltar." />
+  <meta name="robots" content="noindex" />
+  <title>IBEX CRM — Pipeline</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <script src="js/theme-engine.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/pipeline.css" />
+  <link rel="stylesheet" href="css/deals.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366f1'/><path d='M8 22 L14 10 L20 18 L24 13' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="css/glass-system.css" />
+  <link rel="stylesheet" href="css/theme-global.css" />
+</head>
+<body class="ibex-body" id="ibex-root">
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="index.html" aria-label="IBEX CRM — Início">
+          <div class="sidebar-logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <path d="M6 24L12 10L19 20L24 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="sidebar-logo-text">IBEX<span class="sidebar-logo-suffix">CRM</span></span>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Recolher sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="menubar">
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Principal</span>
+
+          <a class="sidebar-nav-item" href="index.html" data-page="dashboard" role="menuitem" id="nav-dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+            <span class="nav-shortcut" aria-label="Atalho 1">1</span>
+          </a>
+
+          <a class="sidebar-nav-item active" href="pipeline.html" data-page="pipeline" role="menuitem" id="nav-pipeline">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 20V10M12 20V4M6 20v-6"/>
+              </svg>
+            </span>
+            <span class="nav-label">Pipeline</span>
+            <span class="nav-shortcut" aria-label="Atalho 2">2</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="leads.html" data-page="leads" role="menuitem" id="nav-leads">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="nav-label">Leads</span>
+            <span class="nav-shortcut" aria-label="Atalho 3">3</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="analytics.html" data-page="analytics" role="menuitem" id="nav-analytics">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </span>
+            <span class="nav-label">Analytics</span>
+            <span class="nav-shortcut" aria-label="Atalho 4">4</span>
+          </a>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Operações</span>
+
+          <a class="sidebar-nav-item" href="tasks.html" data-page="tasks" role="menuitem" id="nav-tasks">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <span class="nav-label">Tarefas</span>
+            <span class="nav-badge" id="tasks-badge" aria-label="Tarefas pendentes">0</span>
+            <span class="nav-shortcut" aria-label="Atalho 5">5</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="team.html" data-page="team" role="menuitem" id="nav-team">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="nav-label">Equipe</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="roles.html" data-page="roles" role="menuitem" id="nav-roles">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Papéis</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="integrations.html" data-page="integrations" role="menuitem" id="nav-integrations">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
+            <span class="nav-label">Integrações</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="inbox.html" data-page="inbox" role="menuitem" id="nav-inbox">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <span class="nav-label">Caixa de Entrada</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="proposals.html" data-page="proposals" role="menuitem" id="nav-proposals">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </span>
+            <span class="nav-label">Propostas</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="automations.html" data-page="automations" role="menuitem" id="nav-automations">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span class="nav-label">Automações</span>
+            <span class="nav-chip-new">Novo</span>
+          </a>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Sistema</span>
+
+          <a class="sidebar-nav-item" href="settings.html" data-page="settings" role="menuitem" id="nav-settings">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Configurações</span>
+            <span class="nav-shortcut" aria-label="Atalho 6">6</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-user" id="sidebar-user-btn" aria-label="Menu do usuário">
+          <div class="sidebar-user-avatar" id="sidebar-avatar">AE</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name" id="sidebar-user-name">Alex Exemplo</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Executivo de Contas Sr.</span>
+          </div>
+          <svg class="sidebar-user-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrap" id="main-wrap">
+
+      <header class="topbar" id="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="topbar-menu-btn" id="topbar-menu-btn" aria-label="Abrir menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="breadcrumb-item breadcrumb-root">IBEX</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item breadcrumb-current">Pipeline</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-search-btn" id="topbar-search-btn" aria-label="Buscar (Ctrl+K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="topbar-search-label">Buscar…</span>
+            <kbd class="topbar-kbd">⌘K</kbd>
+          </button>
+          <button class="btn btn-primary btn-sm" id="topbar-new-lead-btn" aria-label="Novo Lead (N)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Novo Lead</span>
+          </button>
+          <button class="topbar-icon-btn" id="notifications-btn" aria-label="Notificações">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="topbar-badge" id="notif-badge">3</span>
+          </button>
+          <button class="topbar-avatar-btn" id="topbar-avatar-btn" aria-label="Perfil">
+            <div class="topbar-avatar" id="topbar-avatar">AE</div>
+          </button>
+        </div>
+      </header>
+
+      <!-- PIPELINE PAGE -->
+      <main class="pipeline-page" id="pipeline-page" role="main">
+
+        <!-- Header -->
+        <div class="pipeline-header">
+          <div class="pipeline-header-left">
+            <h1 class="page-title">Pipeline</h1>
+            <div class="pipeline-summary" id="pipeline-summary"><!-- injected --></div>
+          </div>
+          <div class="pipeline-header-right">
+            <label class="pipeline-sort-control" for="pipeline-sort"><span>Ordenar</span>
+              <select class="form-select pipeline-filter-select" id="pipeline-sort">
+                <option value="activity">Próxima atividade</option>
+                <option value="heat">Mais quentes</option>
+                <option value="value">Maior valor</option>
+                <option value="closing">Previsão de fechamento</option>
+              </select>
+            </label>
+            <select class="form-select pipeline-filter-select" id="pipeline-filter-owner" aria-label="Filtrar por responsável">
+              <option value="all">Toda a equipe</option>
+            </select>
+            <select class="form-select pipeline-filter-select" id="pipeline-filter-tag" aria-label="Filtrar por tag">
+              <option value="all">Todas as tags</option>
+            </select>
+            <div class="pipeline-search-wrap">
+              <svg class="pipeline-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="pipeline-search-input" id="pipeline-search" placeholder="Filtrar cards…" aria-label="Filtrar cards" />
+            </div>
+            <button class="pipeline-compact-btn" id="pipeline-compact-btn" aria-label="Modo compacto" aria-pressed="false" title="Modo compacto">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+            <a href="pipeline-builder.html" class="btn btn-secondary btn-sm" id="pipeline-builder-link" data-tooltip="Administrar estágios e criar pipelines">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              Configurar Pipeline
+            </a>
+          </div>
+        </div>
+
+        <!-- KANBAN BOARD -->
+        <div class="kanban-board" id="kanban-board" role="region" aria-label="Quadro Kanban do pipeline">
+          <!-- injected by pipeline.js -->
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Create/Edit Lead -->
+  <div class="modal-overlay" id="modal-lead-create" role="dialog" aria-label="Criar novo lead" aria-modal="true" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" id="modal-lead-create-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-lead-title">Novo Lead</h2>
+        <button class="modal-close-btn" data-close-modal aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="form-lead-create" novalidate autocomplete="off">
+        <input type="hidden" id="lf-lead-id" name="leadId" />
+        <div class="form-section">
+          <span class="form-section-label">Contato</span>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-first-name">Nome <span class="required">*</span></label><input type="text" class="form-input" id="lf-first-name" name="firstName" placeholder="Bruno" required /></div>
+            <div class="form-group"><label class="form-label" for="lf-last-name">Sobrenome <span class="required">*</span></label><input type="text" class="form-input" id="lf-last-name" name="lastName" placeholder="Alves" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-role">Cargo</label><input type="text" class="form-input" id="lf-role" name="role" placeholder="CEO…" /></div>
+            <div class="form-group"><label class="form-label" for="lf-email">E-mail <span class="required">*</span></label><input type="email" class="form-input" id="lf-email" name="email" placeholder="nome@empresa.com.br" required /></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="lf-phone">Telefone / WhatsApp</label><input type="tel" class="form-input" id="lf-phone" name="phone" placeholder="(11) 99000-0000" /></div>
+        </div>
+        <div class="form-section">
+          <span class="form-section-label">Empresa</span>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-cnpj">CNPJ</label><input type="text" inputmode="numeric" class="form-input" id="lf-cnpj" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18" aria-describedby="lf-cnpj-status" /><small id="lf-cnpj-status" class="form-hint" aria-live="polite">Preencha para consultar automaticamente.</small></div>
+            <div class="form-group"><label class="form-label" for="lf-company-status">Situação cadastral</label><input type="text" class="form-input" id="lf-company-status" name="companyStatus" placeholder="Preenchida pela consulta" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-company">Nome Fantasia <span class="required">*</span></label><input type="text" class="form-input" id="lf-company" name="company" placeholder="Nome fantasia" required /></div>
+            <div class="form-group"><label class="form-label" for="lf-segment">Segmento</label><input type="text" class="form-input" id="lf-segment" name="segment" placeholder="SaaS B2B…" /></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="lf-legal-name">Razão Social</label><input type="text" class="form-input" id="lf-legal-name" name="legalName" placeholder="Razão social da empresa" /></div>
+          <div class="form-group"><label class="form-label" for="lf-company-address">Endereço</label><input type="text" class="form-input" id="lf-company-address" name="companyAddress" placeholder="Logradouro, cidade, UF e CEP" /></div>
+        </div>
+        <div class="form-section">
+          <span class="form-section-label">Oportunidade</span>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-deal-value">Valor (R$)</label><input type="number" class="form-input" id="lf-deal-value" name="dealValue" placeholder="0" min="0" /></div>
+            <div class="form-group"><label class="form-label" for="lf-stage">Estágio</label>
+              <select class="form-select" id="lf-stage" name="stage">
+                <option value="new">Novo Lead</option><option value="qualified">Qualificado</option>
+                <option value="proposal">Proposta Enviada</option><option value="negotiation">Negociação</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="lf-source">Origem</label>
+              <select class="form-select" id="lf-source" name="source">
+                <option value="">— Selecione —</option><option value="Indicação">Indicação</option>
+                <option value="LinkedIn">LinkedIn</option><option value="Site Orgânico">Site Orgânico</option>
+                <option value="Outbound SDR">Outbound SDR</option><option value="Evento / Webinar">Evento / Webinar</option>
+                <option value="Google Ads">Google Ads</option><option value="Cold Email">Cold Email</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="lf-closing-date">Previsão Fechamento</label><input type="date" class="form-input" id="lf-closing-date" name="closingDate" /></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="lf-notes">Notas</label><textarea class="form-textarea" id="lf-notes" name="notes" rows="2" placeholder="Contexto do lead…"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-lead">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Salvar Lead
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" role="region" aria-live="polite"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- Search overlay (Ctrl+K) -->
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Buscar leads, tarefas, páginas… (> ações, # páginas)" autocomplete="off" />
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/workspace-context.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/theme-engine-patch.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/custom-selects.js?v=20261118"></script>
+  <script src="js/dashboard-premium.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/deal-priority.js"></script>
+  <script src="js/deals.js"></script>
+  <script src="js/pipeline.js"></script>
+</body>
+</html>

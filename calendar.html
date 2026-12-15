@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b"><meta name="robots" content="noindex">
+  <title>Agenda — IBEX CRM</title>
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/themes.css">
+  <script src="js/theme-engine.js"></script>
+  <link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/calendar.css"><link rel="stylesheet" href="css/glass-system.css">
+  <link rel="stylesheet" href="css/theme-global.css" />
+</head>
+<body class="ibex-body" id="ibex-root">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="index.html" aria-label="IBEX CRM — Início"><span class="sidebar-logo-icon" aria-hidden="true">⌁</span><span class="sidebar-logo-text">IBEX<span class="sidebar-logo-suffix">CRM</span></span></a>
+        <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Recolher sidebar">‹</button>
+      </div>
+      <nav class="sidebar-nav" role="menubar">
+        <div class="sidebar-nav-section"><span class="sidebar-nav-label">Principal</span>
+          <a class="sidebar-nav-item" href="index.html" data-page="dashboard" role="menuitem"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Dashboard</span></a>
+          <a class="sidebar-nav-item" href="pipeline.html" data-page="pipeline" role="menuitem"><span class="nav-icon" aria-hidden="true">⌁</span><span class="nav-label">Pipeline</span></a>
+          <a class="sidebar-nav-item" href="leads.html" data-page="leads" role="menuitem"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Leads</span></a>
+          <a class="sidebar-nav-item" href="analytics.html" data-page="analytics" role="menuitem"><span class="nav-icon" aria-hidden="true">⌇</span><span class="nav-label">Analytics</span></a>
+        </div>
+        <div class="sidebar-nav-section"><span class="sidebar-nav-label">Operações</span>
+          <a class="sidebar-nav-item" href="tasks.html" data-page="tasks" role="menuitem"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-label">Tarefas</span><span class="nav-badge" id="tasks-badge" hidden>0</span></a>
+          <a class="sidebar-nav-item" href="team.html" data-page="team" role="menuitem"><span class="nav-icon" aria-hidden="true">♧</span><span class="nav-label">Equipe</span></a>
+          <a class="sidebar-nav-item" href="roles.html" data-page="roles" role="menuitem"><span class="nav-icon" aria-hidden="true">♢</span><span class="nav-label">Papéis</span></a>
+          <a class="sidebar-nav-item" href="integrations.html" data-page="integrations" role="menuitem"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-label">Integrações</span></a>
+          <a class="sidebar-nav-item" id="nav-cnpj" href="cnpj.html" data-page="cnpj" role="menuitem"><span class="nav-icon" aria-hidden="true">⌕</span><span class="nav-label">Consulta CNPJ</span></a>
+          <a class="sidebar-nav-item" href="inbox.html" data-page="inbox" role="menuitem"><span class="nav-icon" aria-hidden="true">✉</span><span class="nav-label">Caixa de Entrada</span></a>
+          <a class="sidebar-nav-item" href="proposals.html" data-page="proposals" role="menuitem"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Propostas</span></a>
+          <a class="sidebar-nav-item" href="automations.html" data-page="automations" role="menuitem"><span class="nav-icon" aria-hidden="true">ϟ</span><span class="nav-label">Automações</span><span class="nav-chip-new">Novo</span></a>
+          <a class="sidebar-nav-item" id="nav-utilitarios" href="/utilitarios" data-page="utilitarios" role="menuitem"><span class="nav-icon" aria-hidden="true">⚒</span><span class="nav-label">Utilitários</span></a>
+          <a class="sidebar-nav-item active" id="nav-calendar" href="calendar.html" data-page="calendar" role="menuitem" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span><span class="nav-label">Agenda</span></a>
+        </div>
+        <div class="sidebar-nav-section"><span class="sidebar-nav-label">Sistema</span>
+          <a class="sidebar-nav-item" href="settings.html" data-page="settings" role="menuitem"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Configurações</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer"><button class="sidebar-user" id="sidebar-user-btn" type="button" aria-label="Menu do usuário"><span class="sidebar-user-avatar" id="sidebar-avatar">IB</span><span class="sidebar-user-info"><span class="sidebar-user-name" id="sidebar-user-name">IBEX CRM</span><span class="sidebar-user-role" id="sidebar-user-role">Consultor</span></span></button></div>
+    </aside>
+
+    <div class="main-wrap" id="main-wrap">
+      <header class="topbar" id="topbar" role="banner">
+        <div class="topbar-left"><button class="topbar-menu-btn" id="topbar-menu-btn" type="button" aria-label="Abrir menu">☰</button><div class="topbar-breadcrumb" aria-label="Localização atual"><span class="breadcrumb-item breadcrumb-root">IBEX</span><span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-item breadcrumb-current">Agenda</span></div></div>
+        <div class="topbar-right"><button class="topbar-icon-btn" id="notifications-btn" type="button" aria-label="Notificações">♧<span class="topbar-badge" id="notif-badge" hidden>0</span></button><button class="topbar-avatar-btn" id="topbar-avatar-btn" type="button" aria-label="Perfil"><span class="topbar-avatar" id="topbar-avatar">IB</span></button></div>
+      </header>
+
+      <main class="page-content calendar-page-content" role="main" tabindex="-1">
+        <section class="page calendar-shell" id="page-calendar" data-page="calendar" aria-labelledby="calendar-page-title">
+          <header class="calendar-top"><div><h1 id="calendar-page-title">Agenda</h1><p class="calendar-sub">Compromissos, lembretes e movimentações dos seus leads.</p></div><div class="calendar-actions"><button class="btn btn-primary btn-sm" id="calendar-new" type="button">+ Agendar</button></div></header>
+          <nav class="calendar-tabs" role="tablist" aria-label="Seções da agenda">
+            <button class="calendar-tab is-active" id="calendar-tab" type="button" role="tab" aria-selected="true" aria-controls="calendar-panel" data-calendar-tab="calendar">Agenda <span id="calendar-tab-count">0</span></button>
+            <button class="calendar-tab" id="reminders-tab" type="button" role="tab" aria-selected="false" aria-controls="reminders-panel" data-calendar-tab="reminders">Lembretes <span id="reminders-tab-count">0</span></button>
+          </nav>
+          <section class="calendar-summary" aria-label="Resumo da agenda">
+            <article><span>Hoje</span><strong id="calendar-today-count">0</strong></article><article><span>Atrasados</span><strong class="danger" id="calendar-overdue-count">0</strong></article><article><span>Próximos 7 dias</span><strong id="calendar-upcoming-count">0</strong></article><article><span>Leads no mês</span><strong class="accent" id="calendar-leads-count">0</strong></article>
+          </section>
+          <section id="calendar-panel" role="tabpanel" aria-labelledby="calendar-tab">
+            <div class="calendar-toolbar"><div class="calendar-navigation"><button class="btn btn-secondary btn-sm icon-btn" id="calendar-prev" type="button" aria-label="Período anterior">‹</button><button class="btn btn-ghost btn-sm" id="calendar-today" type="button">Hoje</button><button class="btn btn-secondary btn-sm icon-btn" id="calendar-next" type="button" aria-label="Próximo período">›</button><strong id="calendar-title" aria-live="polite"></strong></div><select class="form-select calendar-view-select" id="calendar-view" aria-label="Visualização"><option value="month">Mês</option><option value="week">Semana</option><option value="day">Dia</option></select></div>
+            <div class="calendar-filters" aria-label="Tipos de eventos"><span>Exibir:</span><button class="calendar-filter is-active" type="button" data-event-filter="task" aria-pressed="true"><i class="dot task"></i> Atividades</button><button class="calendar-filter is-active" type="button" data-event-filter="lead-created" aria-pressed="true"><i class="dot created"></i> Leads criados</button><button class="calendar-filter is-active" type="button" data-event-filter="lead-closing" aria-pressed="true"><i class="dot closing"></i> Fechamentos</button><button class="calendar-filter" type="button" data-event-filter="lead-updated" aria-pressed="false"><i class="dot updated"></i> Alterações</button></div>
+            <section id="calendar-content" aria-live="polite"></section>
+          </section>
+          <section id="reminders-panel" role="tabpanel" aria-labelledby="reminders-tab" hidden><div class="reminders-heading"><div><h2>Lembretes</h2><p class="calendar-sub">Priorize pendências e fechamentos próximos.</p></div><a class="btn btn-secondary btn-sm" href="tasks.html">Ver todas as tarefas</a></div><div id="reminders-content" aria-live="polite"></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <section class="calendar-modal" id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title" hidden><form class="calendar-form" id="calendar-form"><header><div><h2 id="calendar-modal-title">Agendar atividade</h2><p>Associe o compromisso a um lead, se necessário.</p></div><button class="btn btn-ghost close" type="button" id="calendar-close" aria-label="Fechar">×</button></header><div class="calendar-form-grid"><label>Tipo<select class="form-select" name="type"><option value="meeting">Reunião</option><option value="call">Chamada</option><option value="follow_up">Follow-up</option></select></label><label>Lead<select class="form-select" name="leadId" id="calendar-lead"><option value="">Sem lead associado</option></select></label><label class="wide">Título<input class="form-input" name="title" required maxlength="160" placeholder="Ex.: Retornar proposta"></label><label>Data e horário<input class="form-input" name="dueDate" type="datetime-local" required></label><label>Prioridade<select class="form-select" name="priority"><option value="medium">Média</option><option value="high">Alta</option><option value="low">Baixa</option></select></label></div><label class="notes">Notas<textarea class="form-textarea" name="notes" rows="3" placeholder="Objetivo, pauta ou próximo passo"></textarea></label><div class="calendar-form-actions"><button type="button" class="btn btn-secondary" id="calendar-cancel">Cancelar</button><button class="btn btn-primary">Salvar atividade</button></div></form></section>
+  <div class="toast-container" id="toast-container" role="region" aria-live="polite"></div><div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <script src="js/workspace-context.js"></script><script src="js/supabase-client.js"></script><script src="js/storage.js"></script><script src="js/state.js"></script><script src="js/theme-engine-patch.js"></script><script src="js/utils.js"></script><script src="js/ui.js"></script><script src="js/components.js"></script><script src="js/custom-selects.js?v=20261118"></script><script src="js/app.js"></script><script src="js/calendar.js"></script>
+</body>
+</html>

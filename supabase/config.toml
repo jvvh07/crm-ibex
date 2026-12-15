@@ -1,0 +1,14 @@
+[functions.automation-worker]
+# A chamada vem do Supabase Cron e é autenticada pelo segredo exclusivo
+# AUTOMATION_CRON_SECRET validado dentro da função.
+verify_jwt = false
+
+[functions.company-lookup]
+verify_jwt = true
+
+[functions.send-followup]
+verify_jwt = true
+
+# Webhook público autenticado pela assinatura Svix/Resend no corpo bruto.
+[functions.resend-inbound]
+verify_jwt = false

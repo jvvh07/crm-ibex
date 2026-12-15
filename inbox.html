@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="IBEX CRM — Revenue Intelligence Workstation. Pipeline, Leads e Analytics para equipes de vendas de alta performance." />
+  <meta name="robots" content="noindex" />
+  <title>IBEX CRM — Caixa de Entrada</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366f1'/><path d='M8 22 L14 10 L20 18 L24 13' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <script src="js/theme-engine.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/components/modal.css" />
+
+  <!-- Preload critical font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/inbox.css" />
+  <link rel="stylesheet" href="css/whatsapp.css" />
+  <link rel="stylesheet" href="css/glass-system.css" />
+  <link rel="stylesheet" href="css/theme-global.css" />
+</head>
+
+<body class="ibex-body" id="ibex-root">
+
+  <!-- ─── Film Grain Overlay ─────────────────────────────────────── -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ─── App Shell ─────────────────────────────────────────────── -->
+  <div class="app-shell" id="app-shell">
+
+    <!-- ══════════════════════════════════════════════════════════
+         SIDEBAR
+    ═══════════════════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
+
+      <!-- Logo -->
+      <div class="sidebar-header">
+        <a class="sidebar-logo" href="#" id="logo-link" aria-label="IBEX CRM — Início">
+          <div class="sidebar-logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <path d="M6 24L12 10L19 20L24 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="sidebar-logo-text">IBEX<span class="sidebar-logo-suffix">CRM</span></span>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Recolher sidebar" title="Recolher (B)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Nav -->
+      <nav class="sidebar-nav" role="menubar">
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Principal</span>
+
+          <a class="sidebar-nav-item" href="index.html" data-page="dashboard" role="menuitem" id="nav-dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+            <span class="nav-shortcut" aria-label="Atalho 1">1</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="pipeline.html" data-page="pipeline" role="menuitem" id="nav-pipeline">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 20V10M12 20V4M6 20v-6"/>
+              </svg>
+            </span>
+            <span class="nav-label">Pipeline</span>
+            <span class="nav-shortcut" aria-label="Atalho 2">2</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="leads.html" data-page="leads" role="menuitem" id="nav-leads">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="nav-label">Leads</span>
+            <span class="nav-shortcut" aria-label="Atalho 3">3</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="analytics.html" data-page="analytics" role="menuitem" id="nav-analytics">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </span>
+            <span class="nav-label">Analytics</span>
+            <span class="nav-shortcut" aria-label="Atalho 4">4</span>
+          </a>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Operações</span>
+
+          <a class="sidebar-nav-item" href="tasks.html" data-page="tasks" role="menuitem" id="nav-tasks">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <span class="nav-label">Tarefas</span>
+            <span class="nav-badge" id="tasks-badge" aria-label="Tarefas pendentes">0</span>
+            <span class="nav-shortcut" aria-label="Atalho 5">5</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="team.html" data-page="team" role="menuitem" id="nav-team">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="nav-label">Equipe</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="roles.html" data-page="roles" role="menuitem" id="nav-roles">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Papéis</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="integrations.html" data-page="integrations" role="menuitem" id="nav-integrations">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
+            <span class="nav-label">Integrações</span>
+          </a>
+
+          <a class="sidebar-nav-item active" href="inbox.html" data-page="inbox" role="menuitem" id="nav-inbox">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <span class="nav-label">Caixa de Entrada</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="proposals.html" data-page="proposals" role="menuitem" id="nav-proposals">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </span>
+            <span class="nav-label">Propostas</span>
+          </a>
+
+          <a class="sidebar-nav-item" href="automations.html" data-page="automations" role="menuitem" id="nav-automations">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span class="nav-label">Automações</span>
+            <span class="nav-chip-new">Novo</span>
+          </a>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="sidebar-nav-label">Sistema</span>
+
+          <a class="sidebar-nav-item" href="settings.html" data-page="settings" role="menuitem" id="nav-settings">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Configurações</span>
+            <span class="nav-shortcut" aria-label="Atalho 6">6</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <!-- Sidebar footer: current user -->
+      <div class="sidebar-footer">
+        <button class="sidebar-user" id="sidebar-user-btn" aria-label="Menu do usuário" aria-haspopup="true">
+          <div class="sidebar-user-avatar" id="sidebar-avatar" aria-hidden="true">AE</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name" id="sidebar-user-name">Alex Exemplo</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Executivo de Contas Sr.</span>
+          </div>
+          <svg class="sidebar-user-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="main-wrap" id="main-wrap">
+
+      <!-- ── Topbar ──────────────────────────────────────────── -->
+      <header class="topbar" id="topbar" role="banner">
+
+        <div class="topbar-left">
+          <button class="topbar-menu-btn" id="topbar-menu-btn" aria-label="Abrir menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb" id="topbar-breadcrumb" aria-label="Localização atual">
+            <span class="breadcrumb-item breadcrumb-root">IBEX</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-item breadcrumb-current" id="breadcrumb-page">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+
+          <!-- Search trigger -->
+          <button class="topbar-search-btn" id="topbar-search-btn" aria-label="Busca global (Ctrl+K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span class="topbar-search-label">Buscar…</span>
+            <kbd class="topbar-kbd">⌘K</kbd>
+          </button>
+
+          <!-- New Lead button -->
+          <button class="btn btn-primary btn-sm" id="topbar-new-lead-btn" aria-label="Criar novo lead (N)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Novo Lead</span>
+          </button>
+
+          <!-- Notifications -->
+          <button class="topbar-icon-btn" id="notifications-btn" aria-label="Notificações" aria-haspopup="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="topbar-badge" id="notif-badge" aria-label="3 notificações não lidas">3</span>
+          </button>
+
+          <!-- User avatar (topbar micro) -->
+          <button class="topbar-avatar-btn" id="topbar-avatar-btn" aria-label="Seu perfil">
+            <div class="topbar-avatar" id="topbar-avatar" aria-hidden="true">AE</div>
+          </button>
+
+        </div>
+      </header>
+
+      <!-- ── Page Content ──────────────────────────────────── -->
+      <main class="page-content" id="page-content" role="main" tabindex="-1">
+
+        <div class="page" id="page-inbox" data-page="inbox">
+          <div class="inbox-channel-switch" role="tablist" aria-label="Canal da caixa de entrada"><button id="inbox-channel-email" class="is-active" type="button" role="tab" aria-selected="true" aria-controls="email-inbox-channel">E-mail</button><button id="inbox-channel-whatsapp" type="button" role="tab" aria-selected="false" aria-controls="whatsapp-inbox-channel">WhatsApp <span id="wa-inbox-unread" hidden>0</span></button></div>
+          <div class="inbox-layout" id="email-inbox-channel" role="tabpanel" aria-labelledby="inbox-channel-email">
+            <!-- Sidebar / List of messages -->
+            <div class="inbox-sidebar">
+              <div class="inbox-header">
+                <div class="inbox-header-title-row">
+                  <h2>Caixa de Entrada</h2>
+                  <button class="inbox-connection" id="inbox-connection-btn" type="button" aria-haspopup="dialog" aria-controls="modal-inbox-connection">
+                    <span class="inbox-connection-dot" aria-hidden="true"></span>
+                    <span id="inbox-connection-label">Verificando…</span>
+                  </button>
+                </div>
+                <div class="inbox-filters">
+                  <button class="btn btn-secondary btn-sm active">Todos</button>
+                  <button class="btn btn-secondary btn-sm">Não lidos</button>
+                </div>
+              </div>
+              <div class="inbox-list" id="inbox-list">
+                <!-- messages injected here -->
+              </div>
+            </div>
+
+            <!-- Main Thread View -->
+            <div class="inbox-thread" id="inbox-thread">
+              <div class="empty-thread" id="empty-thread">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <p>Selecione uma mensagem para visualizar</p>
+              </div>
+
+              <div class="thread-content hidden" id="thread-content">
+                <div class="thread-header">
+                  <div class="thread-sender-info">
+                    <div class="thread-avatar" id="thread-avatar">A</div>
+                    <div>
+                      <h3 id="thread-sender">Nome do Lead</h3>
+                      <p id="thread-subject">Assunto do e-mail</p>
+                    </div>
+                  </div>
+                  <div class="thread-actions">
+                    <button class="btn btn-ghost btn-sm" id="btn-reply">Responder</button>
+                    <button class="btn btn-ghost btn-sm" id="btn-mark-read">Marcar como não lido</button>
+                  </div>
+                </div>
+                <div class="thread-body" id="thread-body">
+                  <!-- content injected -->
+                </div>
+                <div class="thread-reply">
+                  <textarea class="form-textarea" placeholder="Escreva sua resposta..." rows="3"></textarea>
+                  <div class="thread-reply-actions">
+                    <div class="reply-toolbar">
+                      <button aria-label="Anexar arquivo" title="Anexar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      </button>
+                      <button aria-label="Inserir imagem" title="Imagem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      </button>
+                      <button aria-label="Usar template" title="Templates">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                      </button>
+                    </div>
+                    <button class="btn btn-primary">
+                      <span>Enviar</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left: 6px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-inbox-layout" id="whatsapp-inbox-channel" role="tabpanel" aria-labelledby="inbox-channel-whatsapp" hidden><div class="wa-inbox-announcements" id="wa-inbox-announcements" aria-live="polite" aria-atomic="true"></div>
+            <aside class="wa-inbox-sidebar"><header class="wa-inbox-header"><div><h2>WhatsApp</h2><p id="wa-inbox-scope">Conversas da equipe</p></div><button class="wa-icon-button" id="wa-inbox-refresh" type="button" aria-label="Atualizar conversas">↻</button></header><div class="wa-inbox-filters"><label><span class="sr-only">Equipe</span><select class="form-select" id="wa-inbox-team"><option value="">Todas as equipes</option></select></label><label><span class="sr-only">Status</span><select class="form-select" id="wa-inbox-status"><option value="open">Em aberto</option><option value="waiting">Aguardando</option><option value="resolved">Resolvidas</option><option value="">Todas</option></select></label></div><div class="wa-conversation-list" id="wa-conversation-list" aria-live="polite"><div class="wa-inbox-state">Abra o canal para carregar as conversas.</div></div><button class="btn btn-ghost wa-load-more" id="wa-conversations-more" type="button" hidden>Carregar mais</button></aside>
+            <section class="wa-chat-pane"><div class="wa-chat-empty" id="wa-chat-empty"><span aria-hidden="true">◌</span><h3>Selecione uma conversa</h3><p>Veja o histórico, associe um Lead e responda com sua assinatura.</p></div><div class="wa-chat" id="wa-chat" hidden><header class="wa-chat-header"><div class="wa-chat-contact"><span class="wa-chat-avatar" id="wa-chat-avatar">W</span><div><h3 id="wa-chat-name">Contato</h3><p id="wa-chat-phone">—</p></div></div><div class="wa-chat-actions"><button class="btn btn-secondary btn-sm" id="wa-chat-claim" type="button">Assumir</button><label><span class="sr-only">Responsável</span><select id="wa-chat-assignee"><option value="">Sem responsável</option></select></label><button class="btn btn-ghost btn-sm" id="wa-chat-resolve" type="button">Resolver</button><button class="btn btn-ghost btn-sm" id="wa-chat-link-lead" type="button">Vincular Lead</button></div></header><div class="wa-message-history" id="wa-message-history"><button class="btn btn-ghost wa-load-more" id="wa-messages-more" type="button" hidden>Carregar anteriores</button></div><div class="wa-typing" id="wa-typing" role="status"></div><form class="wa-composer" id="wa-composer"><textarea id="wa-composer-text" rows="2" maxlength="20000" placeholder="Digite uma mensagem…" aria-label="Mensagem"></textarea><div class="wa-composer-foot"><span id="wa-signature-note">A assinatura será adicionada ao enviar.</span><button class="btn btn-primary" id="wa-send" type="submit">Enviar</button></div></form></div></section>
+          </div>
+        </div>
+
+      </main>
+      <!-- /page-content -->
+
+    </div>
+    <!-- /main-wrap -->
+
+  </div>
+  <!-- /app-shell -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       GLOBAL SEARCH OVERLAY  (Cmd+K)
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Busca global" aria-modal="true" hidden>
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <div class="search-panel" id="search-panel">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="search"
+          class="search-input"
+          id="search-input"
+          placeholder="Buscar leads, tarefas, empresas…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Campo de busca global"
+        />
+        <kbd class="search-esc-kbd" aria-label="Pressione Escape para fechar">Esc</kbd>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Resultados da busca">
+        <div class="search-empty" id="search-empty">
+          <p>Digite pelo menos 2 caracteres para buscar</p>
+        </div>
+      </div>
+      <div class="search-footer">
+        <span class="search-footer-hint"><kbd>↑↓</kbd> navegar</span>
+        <span class="search-footer-hint"><kbd>Enter</kbd> abrir</span>
+        <span class="search-footer-hint"><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MODAL: Inbox e-mail connection
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-inbox-connection" role="dialog" aria-labelledby="inbox-connection-title" aria-modal="true" hidden>
+    <div class="modal-backdrop" data-inbox-connection-close></div>
+    <div class="modal modal-inbox-connection">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="inbox-connection-title">Recebimento de e-mails</h2>
+          <p class="inbox-modal-subtitle">Vincule o endereço fornecido pela Resend à equipe atual.</p>
+        </div>
+        <button class="modal-close-btn" type="button" data-inbox-connection-close aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form" id="inbox-connection-form" novalidate>
+        <div class="inbox-connection-state" id="inbox-connection-state" role="status">
+          <span class="inbox-connection-state-icon" aria-hidden="true">●</span>
+          <div><strong>Aguardando configuração</strong><p>Cadastre o endereço receptor para começar.</p></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inbox-receiving-address">Endereço receptor</label>
+          <input class="form-input" type="email" id="inbox-receiving-address" autocomplete="email" placeholder="vendas@seu-id.resend.app" required />
+          <span class="form-hint">Use exatamente o endereço exibido em Receiving no painel da Resend.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inbox-receiving-label">Nome da caixa</label>
+          <input class="form-input" type="text" id="inbox-receiving-label" maxlength="80" value="Vendas" placeholder="Vendas" required />
+        </div>
+        <div class="inbox-webhook-box">
+          <div>
+            <span class="inbox-webhook-label">URL do webhook</span>
+            <code id="inbox-webhook-url">Carregando…</code>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="copy-inbox-webhook" type="button">Copiar</button>
+        </div>
+        <div class="inbox-security-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p>A chave da Resend e o segredo do webhook ficam somente no servidor. Nenhuma credencial privada é salva nesta tela.</p>
+        </div>
+        <div class="modal-footer inbox-connection-footer">
+          <button class="btn btn-ghost inbox-remove-address" id="remove-inbox-address" type="button" hidden>Desconectar</button>
+          <span class="inbox-footer-spacer"></span>
+          <button class="btn btn-secondary" type="button" data-inbox-connection-close>Cancelar</button>
+          <button class="btn btn-primary" id="save-inbox-address" type="submit">Salvar conexão</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MODAL: Create Lead
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-lead-create" role="dialog" aria-label="Criar novo lead" aria-modal="true" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" id="modal-lead-create-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Novo Lead</h2>
+        <button class="modal-close-btn" data-close-modal aria-label="Fechar modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form" id="form-lead-create" novalidate autocomplete="off">
+        <div class="form-section">
+          <span class="form-section-label">Contato</span>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lf-first-name">Nome <span class="required">*</span></label>
+              <input type="text" class="form-input" id="lf-first-name" name="firstName" placeholder="Bruno" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lf-last-name">Sobrenome <span class="required">*</span></label>
+              <input type="text" class="form-input" id="lf-last-name" name="lastName" placeholder="Alves" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lf-role">Cargo</label>
+              <input type="text" class="form-input" id="lf-role" name="role" placeholder="CEO, CTO, VP de Vendas…" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lf-email">E-mail <span class="required">*</span></label>
+              <input type="email" class="form-input" id="lf-email" name="email" placeholder="nome@empresa.com.br" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lf-phone">Telefone / WhatsApp</label>
+            <input type="tel" class="form-input" id="lf-phone" name="phone" placeholder="(11) 99000-0000" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <span class="form-section-label">Empresa</span>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lf-company">Empresa <span class="required">*</span></label>
+              <input type="text" class="form-input" id="lf-company" name="company" placeholder="Nome da empresa" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lf-segment">Segmento</label>
+              <input type="text" class="form-input" id="lf-segment" name="segment" placeholder="SaaS B2B, Fintech…" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <span class="form-section-label">Oportunidade</span>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lf-deal-value">Valor Estimado (R$)</label>
+              <input type="number" class="form-input" id="lf-deal-value" name="dealValue" placeholder="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lf-stage">Estágio</label>
+              <select class="form-select" id="lf-stage" name="stage">
+                <option value="new">Novo Lead</option>
+                <option value="qualified">Qualificado</option>
+                <option value="proposal">Proposta Enviada</option>
+                <option value="negotiation">Negociação</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lf-source">Origem</label>
+              <select class="form-select" id="lf-source" name="source">
+                <option value="">— Selecione —</option>
+                <option value="Indicação">Indicação</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Site Orgânico">Site Orgânico</option>
+                <option value="Outbound SDR">Outbound SDR</option>
+                <option value="Evento / Webinar">Evento / Webinar</option>
+                <option value="Parceiro">Parceiro</option>
+                <option value="Google Ads">Google Ads</option>
+                <option value="Cold Email">Cold Email</option>
+                <option value="Inbound Marketing">Inbound Marketing</option>
+                <option value="Direto">Direto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lf-closing-date">Previsão de Fechamento</label>
+              <input type="date" class="form-input" id="lf-closing-date" name="closingDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lf-notes">Notas iniciais</label>
+            <textarea class="form-textarea" id="lf-notes" name="notes" rows="3" placeholder="Contexto do lead, próximos passos…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-lead">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Salvar Lead
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NOTIFICATIONS PANEL
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="notif-panel" id="notif-panel" role="dialog" aria-label="Notificações" hidden>
+    <div class="notif-panel-header">
+      <h2 class="notif-panel-title">Notificações</h2>
+      <button class="btn btn-ghost btn-xs" id="mark-all-read-btn">Marcar todas como lidas</button>
+    </div>
+    <div class="notif-list" id="notif-list">
+      <!-- injected by ui.js -->
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TOAST CONTAINER
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notificações do sistema" aria-live="polite">
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MOBILE SIDEBAR OVERLAY
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCRIPTS — load order matters
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- 1. Data layer -->
+  <script src="js/workspace-context.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <dialog class="wa-dialog" id="wa-lead-dialog" aria-labelledby="wa-lead-dialog-title"><form method="dialog" id="wa-lead-form"><header><h2 id="wa-lead-dialog-title">Vincular conversa a um Lead</h2><button class="wa-icon-button" value="cancel" type="submit" aria-label="Fechar">×</button></header><label>Lead<select class="form-select" id="wa-lead-select" required></select></label><footer><button class="btn btn-secondary" value="cancel" type="submit">Cancelar</button><button class="btn btn-primary" value="default" type="submit">Vincular</button></footer></form></dialog>
+  <script src="js/storage.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/theme-engine-patch.js"></script>
+
+  <!-- 2. Utilities -->
+  <script src="js/utils.js"></script>
+
+  <!-- 3. External libs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- 4. UI modules -->
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+
+  <!-- Componentes compartilhados (confirm dialog, avatar) -->
+  <script src="js/components.js"></script>
+  <script src="js/custom-selects.js?v=20261118"></script>
+  <script src="js/app.js"></script>
+  <!-- 5. Controller desta página (deve vir por último) -->
+  <script src="js/inbox.js"></script>
+  <dialog class="wa-dialog" id="wa-contact-dialog" aria-labelledby="wa-contact-title">
+    <form id="wa-contact-form">
+      <header><h2 id="wa-contact-title">Salvar contato</h2><button type="button" class="wa-icon-button" data-contact-cancel aria-label="Fechar">×</button></header>
+      <p>Este cadastro será compartilhado com os membros autorizados da sua equipe.</p>
+      <label>Salvar em<select class="form-select" name="destination"><option value="contact">Contatos</option><option value="lead">Leads</option></select></label>
+      <label>Nome<input class="form-input" name="name" required maxlength="180" autocomplete="name"></label>
+      <label>Telefone<input class="form-input" name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+      <label>Empresa<input class="form-input" name="company" maxlength="200" autocomplete="organization"></label>
+      <label>E-mail<input class="form-input" name="email" type="email" maxlength="254" autocomplete="email"></label>
+      <p id="wa-contact-feedback" role="status" aria-live="polite"></p>
+      <a id="wa-contact-existing" class="btn btn-secondary" hidden>Abrir cadastro existente</a>
+      <footer><button type="button" class="btn btn-secondary" data-contact-cancel>Cancelar</button><button type="submit" class="btn btn-primary" id="wa-contact-submit">Salvar</button></footer>
+    </form>
+  </dialog>
+  <script src="js/whatsapp-contacts.js"></script>
+  <script src="js/whatsapp-inbox.js"></script>
+
+</body>
+</html>

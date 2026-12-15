@@ -1,0 +1,72 @@
+/* Dashboard only: shared navigation and theme contracts remain intact. */
+.dashboard-refined {
+  --dash-surface: var(--surface-glass);
+  --dash-border: var(--border-glass);
+  --dash-muted: var(--text-on-glass-muted);
+}
+.dashboard-refined #page-dashboard { max-width: 1600px; margin-inline: auto; }
+.dashboard-refined #dash-header { margin-bottom: 24px; }
+.dashboard-refined .page-title { font-size: clamp(22px, 2vw, 30px); font-weight: 700; letter-spacing: -.035em; }
+.dashboard-refined .page-subtitle { margin-top: 8px; color: var(--dash-muted); font-size: 13px; }
+.dashboard-refined #page-dashboard :is(.card, .kpi-card, .insight-card, .quota-bar-wrap, .focus-card) {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur-subtle));
+  -webkit-backdrop-filter: blur(var(--glass-blur-subtle));
+}
+.dashboard-refined #page-dashboard :is(.kpi-card, .insight-card, .focus-card)::before,
+.dashboard-refined #page-dashboard :is(.kpi-card, .insight-card, .focus-card)::after { content: none !important; }
+.dashboard-refined #page-dashboard :is(.kpi-card, .insight-card, .focus-card):hover {
+  border-color: var(--border-glass-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-float);
+}
+.dashboard-refined #kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dashboard-refined #page-dashboard .kpi-card { padding: 20px; min-height: 162px; }
+.dashboard-refined #page-dashboard .kpi-card-title { color: var(--dash-muted); font-size: var(--text-sm); letter-spacing: .025em; }
+.dashboard-refined #page-dashboard .kpi-card-value { font-size: clamp(25px, 2.4vw, 34px); font-weight: 700; letter-spacing: -.04em; margin-block: 18px 12px; }
+.dashboard-refined #page-dashboard .kpi-card-icon { width: 32px; height: 32px; border-radius: 8px; box-shadow: none; }
+.dashboard-refined #page-dashboard .kpi-card-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
+.dashboard-refined #page-dashboard .kpi-card-sub { font-size: var(--text-sm); color: var(--dash-muted); }
+.dashboard-refined #page-dashboard .kpi-card-trend { background: none; padding: 0; color: var(--color-primary); font-size: var(--text-sm); }
+.dashboard-refined .kpi-sparkline { display: none; }
+.dashboard-refined #insights-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-refined #widgets-row-operational { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-refined #page-dashboard .insights-grid { gap: 0; margin-bottom: 20px; border-block: 1px solid var(--dash-border); }
+.dashboard-refined #page-dashboard .insight-card { border: 0; border-radius: 0; background: transparent; padding: 20px 16px; text-decoration: none; min-width: 0; }
+.dashboard-refined #page-dashboard .insight-card + .insight-card { border-left: 1px solid var(--dash-border); }
+.dashboard-refined #page-dashboard .insight-card-label { color: var(--dash-muted); font-size: var(--text-sm); letter-spacing: .025em; }
+.dashboard-refined #page-dashboard .insight-card-value { color: var(--color-text-primary) !important; font-size: 25px; margin-block: 10px; font-variant-numeric: tabular-nums; }
+.dashboard-refined #page-dashboard .insight-card-sub { display: flex; flex-wrap: wrap; gap: 6px; color: var(--dash-muted); font-size: var(--text-sm); line-height: 1.6; }
+.dashboard-refined #page-dashboard .insight-delta { background: none; padding: 0; color: var(--dash-muted); }
+.dashboard-refined .dashboard-action, .dashboard-refined .dashboard-goal-link { display: inline-block; color: var(--color-primary); font-size: var(--text-sm); margin-top: 12px; text-decoration: none; font-weight: 600; }
+.dashboard-refined .dashboard-action:hover, .dashboard-refined .dashboard-goal-link:hover { text-decoration: underline; }
+.dashboard-refined #quota-bar-wrap { padding: 16px 20px; margin-top: 24px; }
+.dashboard-refined .quota-track { height: 5px; }
+.dashboard-refined #quota-fill { background: var(--color-primary) !important; box-shadow: none; }
+.dashboard-refined #widgets-row-risk-goals { padding: 20px; margin-bottom: 24px; }
+.dashboard-refined .dashboard-empty { padding-block: 18px; font-size: 13px; color: var(--dash-muted); line-height: 1.7; }
+.dashboard-refined .dashboard-risk-item { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--dash-border); padding: 12px 0; color: var(--color-text-primary); font-size: 13px; text-decoration: none; }
+.dashboard-refined #chart-revenue-summary { font-size: 14px; font-weight: 600; color: var(--color-text-primary); }
+.dashboard-refined .chart-card-sub { line-height: 1.6; color: var(--dash-muted); }
+.dashboard-refined .sidebar-nav-item { border-radius: 7px; box-shadow: none; font-weight: 500; }
+.dashboard-refined .sidebar-nav-item.active { background: var(--surface-selected); color: var(--color-primary); box-shadow: inset 2px 0 var(--color-primary), var(--glass-highlight); font-weight: 650; }
+.dashboard-refined .sidebar-nav-item::after { content: none; }
+.dashboard-refined .sidebar-nav-section-label { font-size: 10px; letter-spacing: .08em; opacity: .8; }
+.dashboard-refined :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.dashboard-refined .grain-overlay { opacity: .025; }
+.dashboard-refined .ibex-chat-toggle { width: 42px; height: 42px; border-radius: 12px; background: var(--surface-glass-raised); color: var(--color-primary); border: 1px solid var(--dash-border); box-shadow: var(--glass-highlight), var(--glass-shadow); }
+@media (max-width: 1150px) {
+  .dashboard-refined #kpi-grid, .dashboard-refined #widgets-row-operational { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dashboard-refined #kpi-grid, .dashboard-refined #insights-row, .dashboard-refined #widgets-row-operational { grid-template-columns: 1fr; }
+  .dashboard-refined #page-dashboard .insight-card + .insight-card { border-left: 0; border-top: 1px solid var(--dash-border); }
+  .dashboard-refined .page-header-main { gap: 16px; align-items: flex-start; flex-direction: column; }
+  .dashboard-refined .quota-bar-meta { flex-wrap: wrap; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-refined #page-dashboard * { animation: none !important; transition: none !important; }
+}
